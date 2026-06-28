@@ -1,0 +1,83 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'   // use THIS
+    id 'kotlin-kapt'                    // kapt for Room / Moshi codegen
+}
+
+android {
+    namespace "com.jehydro.billing"
+    compileSdk 34
+
+    def localProps = new Properties()
+    localProps.load(new FileInputStream(rootProject.file("local.properties")))
+
+    signingConfigs {
+        release {
+            storeFile file(localProps["keystore.path"])
+            storePassword localProps["keystore.password"]
+            keyAlias localProps["key.alias"]
+            keyPassword localProps["key.password"]
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.jehydro.billing"
+        minSdk 24
+        targetSdk 34
+        versionCode 76
+        versionName "3.2.4"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.10.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.0'
+
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    implementation "androidx.work:work-runtime-ktx:2.8.1"
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    implementation "com.journeyapps:zxing-android-embedded:4.3.0"
+    implementation "com.google.zxing:core:3.5.1"
+
+    implementation "androidx.activity:activity-ktx:1.7.2"
+    implementation "com.squareup.okhttp3:okhttp:4.11.0"
+
+    // iMin SDK
+    implementation files('libs/IminPrinter_SDK2_V1.0.0.15_20241023.jar')
+
+    // Room
+    implementation "androidx.room:room-runtime:2.6.1"
+    implementation "androidx.room:room-ktx:2.6.1"
+    kapt "androidx.room:room-compiler:2.6.1"
+
+    // Moshi (if you use it) - codegen is deprecated but will still work for now
+    implementation "com.squareup.moshi:moshi:1.15.0"
+    implementation "com.squareup.moshi:moshi-kotlin:1.15.0"
+    kapt "com.squareup.moshi:moshi-kotlin-codegen:1.15.0"
+}

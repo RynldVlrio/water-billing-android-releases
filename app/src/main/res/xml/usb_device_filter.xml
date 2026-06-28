@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Example entries. Replace vendor-id/product-id with your PT-210 values if known -->
+    <!-- Common ESC/POS vendor/product IDs (examples only) -->
+    <usb-device vendor-id="1155" product-id="22352" />
+    <usb-device vendor-id="1046" product-id="20497" />
+
+    <!-- Broad match: if you don't know IDs, add a vendor-specific blank entry is NOT allowed.
+         If you omit this file the app can still enumerate devices — but the OS won't auto-launch when the device is attached. -->
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand / Primary (NemeXUS) -->
+    <color name="colorPrimary">#7B2FBE</color>
+    <color name="colorPrimaryDark">#4A1080</color>
+    <color name="colorPrimaryVariant">#9C3FDE</color>
+    <color name="colorSecondary">#00BFFF</color>
+    <color name="colorAccent">#FF00CC</color>
+    <color name="colorBackground">#F4F0FF</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorButtonPrimary">#7B2FBE</color>
+    <color name="colorButtonText">#FFFFFF</color>
+    <color name="colorNavy">#0A0A1A</color>
+    <color name="colorLightText">#F0F0FF</color>
+
+    <color name="purple_500">@color/colorPrimary</color>
+    <color name="md_primary">@color/colorPrimary</color>
+    <color name="md_primary_dark">@color/colorPrimaryDark</color>
+    <color name="md_primary_container">#EFE1FF</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_on_primary_container">#1F0938</color>
+
+    <!-- Secondary -->
+    <color name="md_secondary">@color/colorSecondary</color>
+    <color name="md_secondary_container">#D9F6FF</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_on_secondary_container">#1D192B</color>
+
+    <!-- Tertiary -->
+    <color name="md_tertiary">#7D5260</color>
+    <color name="md_tertiary_container">#FFD8E4</color>
+
+    <!-- Surface / Background -->
+    <color name="md_surface">@color/colorSurface</color>
+    <color name="md_surface_variant">#E7E0EC</color>
+    <color name="md_surface_tint">#F3EEFF</color>
+    <color name="md_background">@color/colorBackground</color>
+
+    <!-- Error -->
+    <color name="md_error">#B3261E</color>
+    <color name="md_error_container">#F9DEDC</color>
+    <color name="md_on_error">#FFFFFF</color>
+
+    <!-- On-colors -->
+    <color name="md_on_surface">#1C1B1F</color>
+    <color name="md_on_surface_variant">#49454F</color>
+    <color name="md_on_background">#1C1B1F</color>
+
+    <!-- Outline -->
+    <color name="md_outline">#79747E</color>
+    <color name="md_outline_variant">#CAC4D0</color>
+
+    <!-- Utility -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="ripple_primary">#1A7B2FBE</color>
+    <color name="transparent">#00000000</color>
+</resources>

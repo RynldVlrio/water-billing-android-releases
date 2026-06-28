@@ -1,0 +1,26 @@
+# Local config — contains keystore passwords, never commit
+local.properties
+
+# Keystore file — never commit
+*.jks
+*.keystore
+
+# Build outputs
+/build/
+app/build/
+
+# Gradle caches
+.gradle/
+*.gradle.kts.imported
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Google Apps Script deploy metadata
+apps_script/.clasp.json
+
+# OS
+.DS_Store
+Thumbs.db

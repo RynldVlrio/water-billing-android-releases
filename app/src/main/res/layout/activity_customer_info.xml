@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_background">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- HEADER CARD: QR + Title (unchanged) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/md_primary_container">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="top"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/imgQr"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_gravity="top"
+                    android:contentDescription="QR Code"
+                    android:background="@color/white"
+                    android:padding="4dp"/>
+
+                <Space
+                    android:layout_width="14dp"
+                    android:layout_height="match_parent"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="120dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="end"
+                        android:adjustViewBounds="true"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/nx_water_bill"
+                        android:contentDescription="NemeXUS logo"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:id="@+id/txtTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="NemeXUS"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_primary_container"
+                        android:gravity="end"
+                        android:maxLines="2"
+                        android:ellipsize="end"/>
+
+                    <TextView
+                        android:id="@+id/txtCustomerInfoLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Customer Information"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_primary"
+                        android:gravity="end"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="2dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- DETAILS CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:cardBackgroundColor="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- ── CUSTOMER DETAILS section ── -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="CUSTOMER DETAILS"
+                    android:textSize="11sp"
+                    android:textColor="@color/md_primary"
+                    android:letterSpacing="0.08"
+                    android:textStyle="bold"
+                    android:paddingStart="4dp"
+                    android:paddingBottom="10dp"/>
+
+                <!-- Customer Name (full formatted name) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Customer Name"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvCustomerName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Address -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Address"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvAddress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Account No -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Account No"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvAccountNo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Tapstand -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Tapstand"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvTapstand"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Meter No -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Meter No"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvMeterNo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Divider between sections -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/md_outline_variant"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"/>
+
+                <!-- ── ACCOUNT DETAILS section ── -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ACCOUNT DETAILS"
+                    android:textSize="11sp"
+                    android:textColor="@color/md_primary"
+                    android:letterSpacing="0.08"
+                    android:textStyle="bold"
+                    android:paddingStart="4dp"
+                    android:paddingBottom="10dp"/>
+
+                <!-- Account Type -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Account Type"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvAccountType"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Account Category -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Category"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvAccountCategory"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Discount Type -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Discount"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvDiscountType"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+                <!-- Account Status -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:text="Status"
+                        android:textSize="12sp"
+                        android:textColor="@color/md_on_surface_variant"
+                        android:textStyle="bold"
+                        android:gravity="end|center_vertical"
+                        android:paddingEnd="12dp"/>
+
+                    <TextView
+                        android:id="@+id/tvAccountStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="@color/md_on_surface"
+                        android:paddingStart="4dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Take Reading button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTakeReading"
+            style="@style/Widget.App.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginBottom="8dp"
+            android:text="Take Reading"
+            app:icon="@android:drawable/ic_menu_edit"
+            app:iconGravity="textStart"
+            app:iconPadding="12dp"/>
+
+        <!-- Back to List -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelToList"
+            style="@style/Widget.App.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:text="Back to List"/>
+
+    </LinearLayout>
+</ScrollView>

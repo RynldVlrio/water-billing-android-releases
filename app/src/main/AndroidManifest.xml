@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Bluetooth legacy -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <!-- Bluetooth Android 12+ -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <!-- Camera -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+
+    <!-- USB Host support -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <application
+        android:name=".WaterBillingApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.App">
+
+        <!-- Required for USB device matching (vendor/product ID list) -->
+        <meta-data
+            android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+            android:resource="@xml/usb_device_filter" />
+
+        <!-- Launcher -->
+        <activity
+            android:name=".GateActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".BlockedActivity" android:exported="false" />
+        <activity android:name=".ForceUpdateActivity" android:exported="false" />
+
+        <!-- CustomersActivity -->
+        <activity
+            android:name=".CustomersActivity"
+            android:exported="false" />
+
+        <!-- Scan QR -->
+        <activity
+            android:name=".ScanQRActivity"
+            android:exported="false" />
+
+        <!-- Custom Camera -->
+        <activity
+            android:name=".CustomCaptureActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:exported="false" />
+
+        <!-- Reading -->
+        <activity
+            android:name=".ReadingActivity"
+            android:exported="false" />
+
+        <!-- Billing -->
+        <activity
+            android:name=".BillingActivity"
+            android:exported="false" />
+
+        <!-- SOA Preview -->
+        <activity
+            android:name=".SoaPreviewActivity"
+            android:exported="false" />
+
+        <!-- POS Activity — USB Auto-Launch enabled -->
+        <activity
+            android:name=".pos.PosActivity"
+            android:exported="true">
+
+            <!-- System will launch this Activity automatically when your USB printer is attached -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- Customer Info -->
+        <activity
+            android:name=".CustomerInfo"
+            android:exported="false" />
+
+        <!-- Barangay customer list (drill-down from grouped view) -->
+        <activity
+            android:name=".BarangayCustomersActivity"
+            android:exported="false" />
+
+        <!-- Add Customer -->
+        <activity
+            android:name=".AddCustomerActivity"
+            android:exported="false" />
+
+        <!-- Bill History (Reprint) -->
+        <activity
+            android:name=".BillHistoryActivity"
+            android:exported="false" />
+
+        <!-- FileProvider -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

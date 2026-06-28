@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Types for the Type spinner -->
+    <string-array name="types">
+        <item>(Select application type)</item>
+        <item>RES</item>
+        <item>IND</item>
+    </string-array>
+
+    <!-- Status options for the Status spinner -->
+    <string-array name="statuses">
+        <item>(Select application status)</item>
+        <item>Active - NEW</item>
+        <item>Disconnected</item>
+        <item>Active - RECONNECTED</item>
+    </string-array>
+
+    <!-- Barangays (you already had this; keep or merge) -->
+    <string-array name="barangays_barugo">
+        <item>(Select Barangay)</item> <!-- hint -->
+        <item>Abango</item>
+        <item>Amahit</item>
+        <item>Balire</item>
+        <item>Balud</item>
+        <item>Bukid</item>
+        <item>Bulod</item>
+        <item>Busay</item>
+        <item>Cabarasan</item>
+        <item>Cabolo-an</item>
+        <item>Calingcaguing</item>
+        <item>Can-isak</item>
+        <item>Canomantag</item>
+        <item>Cuta</item>
+        <item>Domogdog</item>
+        <item>Duka</item>
+        <item>Guindaohan</item>
+        <item>Hiagsam</item>
+        <item>Hilaba</item>
+        <item>Hinugayan</item>
+        <item>Ibag</item>
+        <item>Minuhang</item>
+        <item>Minuswang</item>
+        <item>Pikas</item>
+        <item>Pitogo</item>
+        <item>Poblacion Dist. I</item>
+        <item>Poblacion Dist. II</item>
+        <item>Poblacion Dist. III</item>
+        <item>Poblacion Dist. IV</item>
+        <item>Poblacion Dist. V</item>
+        <item>Poblacion Dist. VI</item>
+        <item>Pongso</item>
+        <item>Roosevelt</item>
+        <item>San Isidro</item>
+        <item>San Roque</item>
+        <item>Santa Rosa</item>
+        <item>Santarin</item>
+        <item>Tutug-an</item>
+    </string-array>
+
+    <!-- Meter Readers for ReadingActivity -->
+    <string-array name="meter_readers">
+        <item>Jomel</item>
+        <item>Louise</item>
+    </string-array>
+
+    <!-- Months (MM) for Billing Month spinner -->
+    <string-array name="months_mm">
+        <item>JANUARY</item>
+        <item>FEBRUARY</item>
+        <item>MARCH</item>
+        <item>APRIL</item>
+        <item>MAY</item>
+        <item>JUNE</item>
+        <item>JULY</item>
+        <item>AUGUST</item>
+        <item>SEPTEMBER</item>
+        <item>OCTOBER</item>
+        <item>NOVEMBER</item>
+        <item>DECEMBER</item>
+    </string-array>
+</resources>
