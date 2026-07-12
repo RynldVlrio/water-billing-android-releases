@@ -1326,6 +1326,11 @@ class SoaPreviewActivity : BaseActivity() {
         dueDate        = s("DueDate")
         disconnectDate = s("DisconnectDate")
         surchargeWaived = s("SurchargeWaived").ifBlank { "NO" }
+        // The reader who took THIS reading/bill, not whoever is doing the
+        // reprint (readIntentValues() above defaults `reader` to the current
+        // session's user, which is wrong for a reprint done by someone else,
+        // e.g. an admin reprinting a field reader's bill).
+        reader = s("GeneratedBy", "Reader", "ReaderID").ifBlank { reader }
         prev          = d("PrevRdg")
         curr          = d("PresRdg")
         cons          = d("Consumption")
@@ -1360,6 +1365,15 @@ class SoaPreviewActivity : BaseActivity() {
         if (sb_ != null) surchargeBreakdown = parseSurchargeBreakdown(sb_)
         val adb = bill["AdvancesBreakdown"]?.toString()?.takeIf { it.isNotBlank() && it != "[]" }
         if (adb != null) advancesBreakdown = parseAdvancesBreakdown(adb)
+
+        // "REMAINING OBLIGATIONS" section (informational, not charged on this
+        // bill): persisted verbatim at save time (see handleAddBill) so the
+        // reprint shows the exact figures originally printed rather than a
+        // live recomputation that would drift as new payments land.
+        futurePayablesBalance = d("FuturePayablesBalance")
+        val rp = bill["ReferencePayables"]?.toString()?.takeIf { it.isNotBlank() && it != "[]" }
+        referencePayables = if (rp != null) parseReferencePayables(rp) else emptyList()
+        referencePayablesBalance = referencePayables.sumOf { it.balance }
 
         // Admin-promo audit columns. PromoDiscount is the peso amount the
         // server added to the bill's Discounts column at save; PromoApplied

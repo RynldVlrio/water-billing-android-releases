@@ -4472,6 +4472,13 @@ function handleAddBill(body) {
   var serverAdvances = 0;
   var serverAdvancesBreakdown = [];
   var serverAdvancesConsumedDetails = [];
+  // Informational-only figures (not charged on this bill): the remaining
+  // balance on active installment plans after this month's due, plus any
+  // no-plan payables. Persisted below so a later reprint can show the exact
+  // "REMAINING OBLIGATIONS" section the customer originally saw — these are
+  // NOT recomputed live on reprint because they drift as new payments land.
+  var serverFuturePayablesBalance = 0;
+  var serverReferencePayables = [];
   try {
     var arrearsResult = computeArrearsForNewBill_(reqAccountNo, reqBillingMo);
     serverArrears = arrearsResult.total;
@@ -4480,6 +4487,8 @@ function handleAddBill(body) {
   try {
     var monthly = computeInstallmentDueThisMonth_(reqAccountNo);
     serverInstallment = monthly && monthly.totalMonthlyDue ? monthly.totalMonthlyDue : 0;
+    serverFuturePayablesBalance = monthly && monthly.futureBalance ? monthly.futureBalance : 0;
+    serverReferencePayables = (monthly && monthly.referencePayables) ? monthly.referencePayables : [];
   } catch (e) { Logger.log("server installment compute failed: " + e.message); }
   try {
     var surchargeResult = computePastDueSurchargeForNewBill_(reqAccountNo, reqBillingMo);
@@ -4703,6 +4712,14 @@ function handleAddBill(body) {
   try { advancesBreakdownJson = JSON.stringify(serverAdvancesBreakdown || []); }
   catch (e) { advancesBreakdownJson = "[]"; }
   set("AdvancesBreakdown", advancesBreakdownJson);
+
+  // Informational "REMAINING OBLIGATIONS" figures — see comment above where
+  // these are computed. Persisted verbatim so reprint matches the original.
+  var referencePayablesJson = "";
+  try { referencePayablesJson = JSON.stringify(serverReferencePayables || []); }
+  catch (e) { referencePayablesJson = "[]"; }
+  set("ReferencePayables",     referencePayablesJson);
+  set("FuturePayablesBalance", serverFuturePayablesBalance);
 
   sheet.appendRow(newRow);
 
@@ -5763,7 +5780,12 @@ var NEW_BILLING_COLUMNS = [
   // snapshot {promoId, name, type, amount, computedDiscount, appliedAt} so
   // backfill is idempotent and we can audit which promo touched which bill.
   "PromoApplied",
-  "PromoDiscount"
+  "PromoDiscount",
+  // Informational "REMAINING OBLIGATIONS" figures persisted at bill-save
+  // time so a later reprint shows the exact section originally printed
+  // instead of a live (possibly drifted) recomputation. See handleAddBill.
+  "ReferencePayables",
+  "FuturePayablesBalance"
 ];
 
 // ── Promos sheet (admin-managed monthly discounts) ────────────────
